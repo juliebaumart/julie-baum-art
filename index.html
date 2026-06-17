@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julie Baum · Selected Works</title>
+
+  <!--
+    JULIE BAUM — FREE ONLINE PORTFOLIO WEBSITE
+    Single-file HTML/CSS portfolio.
+    No paid plugins. No domain required.
+    Can be hosted for free on Google Sites embed, GitHub Pages, Netlify free tier, or Cloudflare Pages.
+  -->
+
+  <!-- Optional free Google Fonts. If you want zero external dependencies, remove this line. -->
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #fbfaf7;
+      --paper-deep: #f4f1eb;
+      --ink: #1f1c18;
+      --muted: #77716a;
+      --soft: #9c948a;
+      --line: #ddd6cc;
+      --white: #ffffff;
+      --gold: #b89b5e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* NAVIGATION */
+
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 26px 42px;
+      background: linear-gradient(
+        to bottom,
+        rgba(251, 250, 247, 0.98),
+        rgba(251, 250, 247, 0.72),
+        rgba(251, 250, 247, 0)
+      );
+    }
+
+    .signature {
+      font-family: "Allura", cursive;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .site-nav .signature {
+      font-size: 2.4rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 130px 38px 70px;
+    }
+
+    .hero-inner {
+      width: min(1120px, 100%);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .hero-art {
+      aspect-ratio: 4 / 5;
+      background:
+        linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)),
+        repeating-linear-gradient(
+          135deg,
+          #f3efe8 0,
+          #f3efe8 8px,
+          #f8f5ef 8px,
+          #f8f5ef 16px
+        );
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      color: var(--soft);
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    /*
+      To add a hero image, replace the .hero-art div with:
+
+      <img class="hero-image" src="images/offering.jpg" alt="Offering by Julie Baum">
+
+      and keep this CSS:
+    */
+
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .hero-copy {
+      text-align: left;
+    }
+
+    .hero-copy .signature {
+      font-size: clamp(4.4rem, 8vw, 7rem);
+      margin-bottom: 18px;
+    }
+
+    .kicker {
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-statement {
+      margin-top: 46px;
+      max-width: 480px;
+      font-size: clamp(1.32rem, 2vw, 1.65rem);
+      line-height: 1.45;
+      color: #3a3630;
+    }
+
+    /* GENERAL SECTIONS */
+
+    .section {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 115px 42px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 50px;
+      align-items: flex-end;
+      margin-bottom: 48px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 28px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h2 {
+      font-size: clamp(2.2rem, 4vw, 2.8rem);
+      font-weight: 300;
+      line-height: 1.15;
+    }
+
+    h3 {
+      font-size: 2rem;
+      font-weight: 300;
+      line-height: 1.2;
+    }
+
+    .section-note {
+      max-width: 430px;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 0.82rem;
+      line-height: 1.85;
+      color: var(--muted);
+    }
+
+    /* COLLECTIONS */
+
+    .collection {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 55px;
+      padding: 58px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .collection-intro p {
+      margin-top: 16px;
+      max-width: 350px;
+      font-size: 1.18rem;
+      line-height: 1.65;
+      color: #4b4741;
+    }
+
+    .art-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .work {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 12px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .work:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(31, 28, 24, 0.06);
+    }
+
+    .thumb {
+      aspect-ratio: 4 / 5;
+      background: var(--paper-deep);
+      border: 1px solid #e8e1d7;
+      display: grid;
+      place-items: center;
+      color: var(--soft);
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      overflow: hidden;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .caption {
+      padding: 15px 2px 2px;
+    }
+
+    .caption strong {
+      display: block;
+      font-weight: 400;
+      font-size: 1.15rem;
+      line-height: 1.2;
+    }
+
+    .caption span {
+      display: block;
+      margin-top: 5px;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 0.68rem;
+      line-height: 1.55;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    /* AVAILABLE WORKS */
+
+    .viewing-room {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .available-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 20px;
+    }
+
+    .available-card .thumb {
+      aspect-ratio: 5 / 4;
+    }
+
+    .details {
+      padding-top: 20px;
+      display: grid;
+      gap: 8px;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .details strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      color: var(--ink);
+      font-size: 1.42rem;
+      font-weight: 300;
+    }
+
+    /* EXHIBITIONS */
+
+    .exhibition-list {
+      display: grid;
+      gap: 18px;
+      font-size: 1.25rem;
+    }
+
+    .exhibition-list div {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+    }
+
+    /* ABOUT */
+
+    .about-wrap {
+      max-width: 800px;
+    }
+
+    .about-text {
+      font-size: 1.42rem;
+      line-height: 1.68;
+      color: #36322d;
+    }
+
+    details {
+      margin-top: 30px;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+
+    summary {
+      cursor: pointer;
+      width: fit-content;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: " +";
+      color: var(--gold);
+    }
+
+    details[open] summary::after {
+      content: " –";
+    }
+
+    .expanded-bio {
+      margin-top: 24px;
+      max-width: 760px;
+      font-size: 1.16rem;
+      line-height: 1.75;
+      color: #514c45;
+    }
+
+    /* ENQUIRIES */
+
+    .enquiries {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .email {
+      font-size: 1.8rem;
+      border-bottom: 1px solid var(--ink);
+      display: inline-block;
+      padding-bottom: 6px;
+    }
+
+    .contact-note {
+      margin-bottom: 28px;
+      max-width: 430px;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 0.82rem;
+      line-height: 1.85;
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+
+    .footer {
+      padding: 90px 42px;
+      text-align: center;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer .signature {
+      font-size: 3.6rem;
+    }
+
+    .footer small {
+      display: block;
+      margin-top: 12px;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .site-nav {
+        position: absolute;
+        padding: 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-inner,
+      .collection,
+      .viewing-room,
+      .enquiries {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 120px 26px 70px;
+      }
+
+      .section {
+        padding: 86px 26px;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-note {
+        margin-top: 18px;
+      }
+
+      .art-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy .signature {
+        font-size: 4.7rem;
+      }
+
+      .hero-statement {
+        font-size: 1.35rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="site-nav">
+    <a href="#top" class="signature">Julie Baum</a>
+
+    <div class="nav-links">
+      <a href="#collections">Collections</a>
+      <a href="#available">Available Works</a>
+      <a href="#exhibitions">Exhibitions</a>
+      <a href="#about">About</a>
+      <a href="#enquiries">Enquiries</a>
+    </div>
+  </nav>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-inner">
+
+        <!-- Replace this placeholder with your strongest artwork image. -->
+        <div class="hero-art">Hero Artwork</div>
+
+        <div class="hero-copy">
+          <div class="signature">Julie Baum</div>
+          <div class="kicker">Selected Works</div>
+
+          <p class="hero-statement">
+            Oil painting, drawing and gold leaf exploring freedom, devotion, transformation and the natural world.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- COLLECTIONS -->
+    <section id="collections" class="section">
+      <div class="section-head">
+        <h2>Collections</h2>
+        <p class="section-note">
+          A selection of works across oil painting, pencil, archival ink and gold leaf.
+        </p>
+      </div>
+
+      <article class="collection">
+        <div class="collection-intro">
+          <h3>Eleutheria</h3>
+          <p>A meditation on freedom, movement and becoming.</p>
+        </div>
+
+        <div class="art-grid">
+          <div class="work">
+            <div class="thumb">Image</div>
+            <div class="caption">
+              <strong>Awakening</strong>
+              <span>Pencil, archival ink and gold leaf</span>
+            </div>
+          </div>
+
+          <div class="work">
+            <div class="thumb">Image</div>
+            <div class="caption">
+              <strong>Ascension</strong>
+              <span>Pencil, archival ink and gold leaf</span>
+            </div>
+          </div>
+
+          <div class="work">
+            <div class="thumb">Image</div>
+            <div class="caption">
+              <strong>The Messenger</strong>
+              <span>Pencil, archival ink and gold leaf</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="collection">
+        <div class="collection-intro">
+          <h3>Aurea Libertas</h3>
+          <p>Works exploring sacred bonds between humanity and the natural world.</p>
+        </div>
+
+        <div class="art-grid">
+          <div class="work">
+            <div class="thumb">Image</div>
+            <div class="caption">
+              <strong>Offering</strong>
+              <span>Pencil, archival ink and gold leaf</span>
+            </div>
+          </div>
+
+          <div class="work">
+            <div class="thumb">Image</div>
+            <div class="caption">
+              <strong>Sacred Bond</strong>
+              <span>Pencil, archival ink and gold leaf</span>
+            </div>
+          </div>
+
+          <div class="work">
+            <div class="thumb">Image</div>
+            <div class="caption">
+              <strong>Guiding Light</strong>
+              <span>Pencil, archival ink and gold leaf</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="collection">
+        <div class="collection-intro">
+          <h3>Oil Paintings</h3>
+          <p>Paintings exploring the same themes through colour, texture and light.</p>
+        </div>
+
+        <div class="art-grid">
+          <div class="work">
+            <div class="thumb">Image</div>
+            <div class="caption">
+              <strong>Painting I</strong>
+              <span>Oil on canvas</span>
+            </div>
+          </div>
+
+          <div class="work">
+            <div class="thumb">Image</div>
+            <div class="caption">
+              <strong>Painting II</strong>
+              <span>Oil on canvas</span>
+            </div>
+          </div>
+
+          <div class="work">
+            <div class="thumb">Image</div>
+            <div class="caption">
+              <strong>Painting III</strong>
+              <span>Oil on canvas</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- AVAILABLE WORKS -->
+    <section id="available" class="section">
+      <div class="section-head">
+        <h2>Available Works</h2>
+        <p class="section-note">
+          A discreet viewing room for acquisition enquiries. Prices available upon request.
+        </p>
+      </div>
+
+      <div class="viewing-room">
+        <article class="available-card">
+          <div class="thumb">Image</div>
+          <div class="details">
+            <strong>Offering</strong>
+            <span>2026</span>
+            <span>Pencil, archival ink and gold leaf on paper</span>
+            <span>25 × 30 cm</span>
+            <span>Unique work · Available upon enquiry</span>
+          </div>
+        </article>
+
+        <article class="available-card">
+          <div class="thumb">Image</div>
+          <div class="details">
+            <strong>Ascension</strong>
+            <span>2026</span>
+            <span>Pencil, archival ink and gold leaf on paper</span>
+            <span>21 × 29.7 cm</span>
+            <span>Unique work · Available upon enquiry</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXHIBITIONS -->
+    <section id="exhibitions" class="section">
+      <div class="section-head">
+        <h2>Exhibitions</h2>
+        <p class="section-note">
+          Selected exhibitions, publications and open call presentations.
+        </p>
+      </div>
+
+      <div class="exhibition-list">
+        <div>2026 · Selected open call submissions · United Kingdom and Europe</div>
+        <div>2026 · Group exhibition applications · London</div>
+        <div>Further exhibition history to be added.</div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="section-head">
+        <h2>About</h2>
+      </div>
+
+      <div class="about-wrap">
+        <p class="about-text">
+          French-born artist Julie Baum works across oil painting, pencil, archival ink and gold leaf.
+          Her work explores freedom, transformation and the enduring relationship between humanity and the natural world.
+          Through birds, botanical forms and symbolic imagery, she seeks moments where the ordinary becomes sacred.
+        </p>
+
+        <details>
+          <summary>Read More</summary>
+
+          <p class="expanded-bio">
+            Julie Baum graduated from Central Saint Martins in 2010 and was recognised by
+            <em>Wallpaper</em> magazine as one of the UK's Best Art and Design Graduates.
+            Her work has been exhibited and published internationally across Europe, Asia and North America.
+            After years working across jewellery, fashion and object design, she returned to drawing and oil painting,
+            bringing together fine craftsmanship, symbolism and a deep connection to the natural world.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ENQUIRIES -->
+    <section id="enquiries" class="section">
+      <div class="enquiries">
+        <div>
+          <h2>Enquiries</h2>
+        </div>
+
+        <div>
+          <p class="contact-note">
+            For acquisitions, exhibitions, commissions and collaborations.
+          </p>
+
+          <!-- Replace with your real email address. -->
+          <a class="email" href="mailto:your@email.com">your@email.com</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="signature">Julie Baum</div>
+    <small>Selected Works</small>
+  </footer>
+
+</body>
+</html>
